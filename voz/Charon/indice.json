@@ -203,10 +203,6 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-01": {
-  "desc": "5 km fácil + fuerza corporal",
-  "texto": "¡Objetivo cumplido! 5 kilómetros fáciles. Así se construye la base."
- },
  "logro_s2026-12-02": {
   "desc": "6 km con 3 km a ritmo maratón",
   "texto": "¡Objetivo cumplido! 3 kilómetros a ritmo maratón. Así se siente el trece de diciembre."
@@ -238,10 +234,6 @@
  "logro_s2026-12-13": {
   "desc": "MARATÓN — 6:45 AM · 5:1 desde el kilómetro 1",
   "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-01": {
-  "desc": "5 km fácil + fuerza corporal",
-  "texto": "Objetivo de hoy: 5 kilómetros fáciles, entre diez quince y once en punto. Que se sienta suave: si puedes platicar, vas bien. Y después, fuerza corporal."
  },
  "obj_s2026-12-02": {
   "desc": "6 km con 3 km a ritmo maratón",
