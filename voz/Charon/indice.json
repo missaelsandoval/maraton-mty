@@ -203,10 +203,6 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-05": {
-  "desc": "Caminata 30 min",
-  "texto": "¡Objetivo cumplido! 30 minutos de caminata. Piernas sueltas."
- },
  "logro_s2026-12-06": {
   "desc": "16 km en 5:1 muy suave",
   "texto": "¡Objetivo cumplido! 16 kilómetros de largo. Cada largo así es un ladrillo de tu maratón."
@@ -226,10 +222,6 @@
  "logro_s2026-12-13": {
   "desc": "MARATÓN — 6:45 AM · 5:1 desde el kilómetro 1",
   "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-05": {
-  "desc": "Caminata 30 min",
-  "texto": "Objetivo de hoy: 30 minutos de caminata, con el pulso abajo de ciento diez."
  },
  "obj_s2026-12-06": {
   "desc": "16 km en 5:1 muy suave",
