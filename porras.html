@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porras para Missael · Maratón MTY</title>
+<meta name="description" content="Graba un audio de porra para el Maratón de Monterrey: le suena a Missael al pasar el kilómetro que elijas.">
+<meta name="theme-color" content="#2a1530">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* VOICE: cálida, de amigos, corta; se usa con una mano desde WhatsApp.
+   IDEA: el letrero que levantas a la orilla de la ruta, con el km donde vas a estar.
+   PICTURE: el atardecer sobre el Cerro de la Silla (colores del logo 42K) y la ruta de 0 a 42 como fila de puntos.
+   COLOUR/TYPE: coral #c8432a y magenta #b8456f sobre ciruela noche; tipografía del sistema, grande y redonda.
+   LAYOUT: una columna, tres pasos (nombre, km, grabar) y un botón grande para mandarlo. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf7f4,#160c19);--card:light-dark(#fff,#24152a);--ink:light-dark(#1b1216,#f6eef2);
+  --ink2:light-dark(#5e5157,#c9b9c3);--line:light-dark(#eadfe2,#3a2840);
+  --coral:light-dark(#c8432a,#ff7a5c);--magenta:light-dark(#b8456f,#ff8fb4);--oro:light-dark(#a26700,#ffc35a);
+  --on:#fff;--r:18px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#2a1530 0%,#7a2a55 42%,#c8432a 78%,#f39a4a 100%);
+  padding:calc(env(safe-area-inset-top) + 28px) max(5vw,20px) 0;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(32px,8.5vw,48px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:14ch}
+.hero p{margin:12px 0 0;max-width:34em;font-size:17px;color:#ffe9df}
+.hero .fecha{display:inline-block;margin-top:16px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.16);font-weight:600;font-size:15px}
+.hero svg{display:block;width:calc(100% + 2*max(5vw,20px));margin:18px calc(-1*max(5vw,20px)) 0;height:auto}
+main{max-width:620px;margin:0 auto;padding:8px max(4vw,16px) calc(env(safe-area-inset-bottom) + 40px)}
+.paso{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:16px}
+.paso h2{margin:0 0 4px;font-size:20px;line-height:1.2;display:flex;gap:10px;align-items:center}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--coral);color:var(--on);font-size:15px;display:grid;place-items:center}
+.ayuda{margin:0 0 14px;color:var(--ink2);font-size:15px}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.kms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.km{position:relative;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px system-ui;cursor:pointer;padding:0}
+.km.duro{border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.km.duro::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.km.esp{background:color-mix(in srgb,var(--oro) 14%,var(--bg))}
+.km[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:var(--on)}
+.km[aria-pressed=true]::after{background:var(--on)}
+.km.salida{grid-column:span 2;font-size:15px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.leyenda i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:6px;vertical-align:1px}
+.leyenda b{display:inline-block;width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--oro) 30%,var(--bg));margin-right:6px;vertical-align:-1px}
+.elegido{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--magenta) 10%,transparent);font-size:16px}
+.grab{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 4px}
+.mic{position:relative;width:132px;height:132px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 10px 30px -10px var(--coral);transition:transform .15s}
+.mic:active{transform:scale(.97)}
+.mic svg{width:52px;height:52px}
+.mic .aro{position:absolute;inset:-10px;border-radius:50%;border:4px solid var(--magenta);opacity:0;transform:scale(1);transition:transform .08s,opacity .2s}
+.mic.on{background:var(--magenta)}
+.mic.on .aro{opacity:.6}
+.mic .stop{display:none;width:40px;height:40px;border-radius:8px;background:#fff}
+.mic.on .stop{display:block}.mic.on .ico{display:none}
+.reloj{font:600 22px ui-rounded,system-ui;font-variant-numeric:tabular-nums}
+.barra{width:100%;max-width:280px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.barra div{height:100%;width:0;background:var(--magenta)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px system-ui;cursor:pointer}
+.btn.prim{width:100%;min-height:58px;border:0;background:var(--coral);color:var(--on);font-size:18px}
+.btn.wa{background:#1f8f4e;color:#fff;border:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.aviso{margin:12px 0 0;font-size:15px;color:var(--ink2)}
+.error{color:var(--coral);font-weight:600}
+.ok{text-align:center}
+.ok .grande{font-size:40px;line-height:1;margin:6px 0}
+.tips{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+.tips li{margin:4px 0}
+footer{margin-top:22px;color:var(--ink2);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.mic,.mic .aro{transition:none}}
+@media(max-width:380px){.kms{grid-template-columns:repeat(6,minmax(0,1fr))}.km.salida{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Échale porras a Missael en el maratón</h1>
+  <p>Graba un audio corto y elige el kilómetro: el domingo le suena en el reloj justo al pasar por ahí.</p>
+  <span class="fecha">Domingo 13 de diciembre · Maratón de Monterrey</span>
+  <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="300" cy="62" r="26" fill="#ffd27a" opacity=".9"/>
+    <path d="M0 90V62Q40 52 80 56L130 40 160 50 190 12 214 34 236 30 262 6 292 46Q330 54 360 50 380 48 400 52V90Z" fill="#4a1d3d"/>
+    <path d="M0 90V74Q60 64 120 70T240 66T400 68V90Z" fill="#2a1530"/>
+    <path d="M10 82Q110 72 200 78T390 76" fill="none" stroke="#ffb38a" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<main>
+  <section class="paso" aria-labelledby="t1">
+    <h2 id="t1"><span class="n">1</span>¿Quién eres?</h2>
+    <p class="ayuda">Así sabe de quién es. Dilo también al empezar el audio.</p>
+    <input type="text" id="nombre" autocomplete="given-name" maxlength="40" placeholder="Tu nombre">
+  </section>
+
+  <section class="paso" aria-labelledby="t2">
+    <h2 id="t2"><span class="n">2</span>¿En qué kilómetro?</h2>
+    <p class="ayuda">Le suena justo al pasar ese km. Pueden caer varios en el mismo.</p>
+    <div class="kms" id="kms" role="group" aria-label="Kilómetro"></div>
+    <div class="leyenda"><span><i></i>Los más duros (30 al 38)</span><span><b></b>Salida, medio maratón y meta</span></div>
+    <p class="elegido" id="elegido" hidden></p>
+  </section>
+
+  <section class="paso" aria-labelledby="t3">
+    <h2 id="t3"><span class="n">3</span>Graba tu porra</h2>
+    <ul class="tips">
+      <li>De 10 a 20 segundos. Corto pega más. Se corta solo a los 30.</li>
+      <li>Habla fuerte y cerca del teléfono, en un lugar sin ruido.</li>
+      <li>Empieza con tu nombre: «¡Missael, soy Ana!…».</li>
+    </ul>
+    <div class="grab" id="grab">
+      <button class="mic" id="mic" aria-label="Grabar">
+        <span class="aro" id="aro"></span>
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a.9.9 0 1 1 1.8 0A7.8 7.8 0 0 1 12.9 19.2V21h2.6a.9.9 0 1 1 0 1.8h-7a.9.9 0 1 1 0-1.8h2.6v-1.8A7.8 7.8 0 0 1 4.2 11.5a.9.9 0 1 1 1.8 0 6 6 0 0 0 12 0Z"/></svg>
+        <span class="stop"></span>
+      </button>
+      <div class="reloj" id="reloj">0:00</div>
+      <div class="barra"><div id="prog"></div></div>
+      <div class="fila" id="revisar" hidden>
+        <button class="btn" id="escuchar">▶︎ Escuchar</button>
+        <button class="btn" id="otra">Grabar de nuevo</button>
+      </div>
+      <audio id="audio" preload="auto"></audio>
+    </div>
+    <p class="aviso" id="msgMic" aria-live="polite"></p>
+  </section>
+
+  <section class="paso" aria-labelledby="t4" id="enviar">
+    <h2 id="t4"><span class="n">4</span>Mándaselo</h2>
+    <p class="ayuda">Se abre la hoja para compartir: elige <b>WhatsApp</b> y el chat de Missael. Llega como archivo con tu nombre y el km.</p>
+    <button class="btn prim" id="mandar" disabled>Mandar a Missael</button>
+    <p class="aviso" id="msgEnvio" aria-live="polite"></p>
+    <div class="ok" id="listo" hidden>
+      <div class="grande">🙌</div>
+      <p><b>¡Gracias!</b> Si quieres, graba otro para otro kilómetro.</p>
+      <button class="btn" id="nuevo">Grabar otro</button>
+    </div>
+  </section>
+
+  <footer>Mándalo a más tardar el <b>viernes 11 de diciembre</b> para que alcance a cargarlo en el reloj.<br>Tu audio no se guarda en esta página: solo viaja por WhatsApp a Missael.</footer>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const DUROS = new Set([30,31,32,33,34,35,36,37,38]);
+const ESPECIALES = {0:'la salida',21:'el medio maratón',42:'la meta'};
+const FRASE = km => km === 0 ? 'Le suena al arrancar, entre la emoción de la salida.'
+  : km === 21 ? 'Medio maratón: va a la mitad y todavía falta otro tanto.'
+  : km === 42 ? 'El último km. Faltan 195 m para cruzar la meta.'
+  : DUROS.has(km) ? `Km ${km}: aquí está «el muro», cuando más pesan las piernas. Aquí sí hace falta.`
+  : km > 38 ? `Km ${km}: ya huele a meta, pero cuesta cada paso.`
+  : km < 10 ? `Km ${km}: arrancando, todavía fresco.` : `Km ${km}: a media ruta.`;
+const MAX = 30;
+const st = {km: null, blob: null, ext: 'wav', url: null, rec: null, chunks: [], t0: 0, tick: 0, stream: null, ctx: null, an: null, raf: 0};
+
+try { $('nombre').value = localStorage.getItem('porras-nombre') || ''; } catch (e) {}
+$('nombre').addEventListener('input', () => { try { localStorage.setItem('porras-nombre', $('nombre').value.trim()); } catch (e) {} listoParaMandar(); });
+
+// Kilómetros
+const kms = $('kms');
+for (let k = 0; k <= 42; k++) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'km' + (k === 0 ? ' salida' : '') + (DUROS.has(k) ? ' duro' : '') + (k in ESPECIALES ? ' esp' : '');
+  b.textContent = k === 0 ? 'Salida' : String(k);
+  b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', k === 0 ? 'La salida' : 'Kilómetro ' + k);
+  b.addEventListener('click', () => elegir(k));
+  kms.appendChild(b);
+}
+function elegir(k) {
+  st.km = k;
+  [...kms.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+  $('elegido').hidden = false; $('elegido').textContent = FRASE(k);
+  listoParaMandar();
+}
+
+// Grabación
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function tipo() {
+  for (const t of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'])
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+  return '';
+}
+async function empezar() {
+  $('msgMic').textContent = '';
+  if (!navigator.mediaDevices || !window.MediaRecorder) return sinMic();
+  try { st.stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch (e) { return sinMic(e && e.name === 'NotAllowedError'); }
+  const t = tipo();
+  st.rec = t ? new MediaRecorder(st.stream, {mimeType: t}) : new MediaRecorder(st.stream);
+  st.chunks = [];
+  st.rec.ondataavailable = e => { if (e.data && e.data.size) st.chunks.push(e.data); };
+  st.rec.onstop = terminar;
+  st.rec.start(250);
+  st.t0 = Date.now();
+  $('mic').classList.add('on'); $('mic').setAttribute('aria-label', 'Detener');
+  $('revisar').hidden = true; $('mandar').disabled = true; $('listo').hidden = true;
+  medidor();
+  st.tick = setInterval(() => {
+    const s = (Date.now() - st.t0) / 1000;
+    $('reloj').textContent = fmt(s); $('prog').style.width = Math.min(100, s / MAX * 100) + '%';
+    if (s >= MAX) detener();
+  }, 100);
+}
+function medidor() {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    st.ctx = new C(); st.an = st.ctx.createAnalyser(); st.an.fftSize = 512;
+    st.ctx.createMediaStreamSource(st.stream).connect(st.an);
+    const d = new Uint8Array(st.an.fftSize);
+    const loop = () => {
+      st.an.getByteTimeDomainData(d);
+      let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128));
+      $('aro').style.transform = 'scale(' + (1 + Math.min(m / 128, 1) * .35) + ')';
+      st.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (e) {}
+}
+function detener() {
+  clearInterval(st.tick); cancelAnimationFrame(st.raf);
+  if (st.rec && st.rec.state !== 'inactive') st.rec.stop();
+  if (st.stream) st.stream.getTracks().forEach(t => t.stop());
+  if (st.ctx) { st.ctx.close().catch(() => {}); st.ctx = null; }
+  $('mic').classList.remove('on'); $('mic').setAttribute('aria-label', 'Grabar'); $('aro').style.transform = '';
+}
+async function terminar() {
+  const crudo = new Blob(st.chunks, {type: st.rec.mimeType || 'audio/mp4'});
+  const seg = (Date.now() - st.t0) / 1000;
+  if (seg < 1.5 || !crudo.size) { $('msgMic').textContent = 'Muy cortito. Mantén grabando mientras hablas y toca de nuevo para terminar.'; return; }
+  $('msgMic').textContent = 'Preparando el audio…';
+  try { st.blob = await aWav(crudo); st.ext = 'wav'; }
+  catch (e) { st.blob = crudo; st.ext = /webm/.test(crudo.type) ? 'webm' : /ogg/.test(crudo.type) ? 'ogg' : 'm4a'; }
+  if (st.url) URL.revokeObjectURL(st.url);
+  st.url = URL.createObjectURL(st.blob); $('audio').src = st.url;
+  $('msgMic').textContent = 'Listo. Escúchalo y, si te gusta, mándaselo.';
+  $('revisar').hidden = false;
+  listoParaMandar();
+}
+// A WAV mono 22 kHz, sin silencio al inicio y al final, con el volumen subido:
+// la app del iPhone lo convierte a m4a al importarlo, y así se oye bien en la bocina del reloj.
+async function aWav(blob) {
+  const C = window.AudioContext || window.webkitAudioContext;
+  const ctx = new C();
+  const buf = await blob.arrayBuffer();
+  const dec = await new Promise((ok, mal) => ctx.decodeAudioData(buf, ok, mal));
+  ctx.close().catch(() => {});
+  const sr = 22050, off = new OfflineAudioContext(1, Math.ceil(dec.duration * sr), sr);
+  const src = off.createBufferSource(); src.buffer = dec; src.connect(off.destination); src.start();
+  let d = (await off.startRendering()).getChannelData(0);
+  let pico = 0; for (const v of d) pico = Math.max(pico, Math.abs(v));
+  if (pico < 1e-4) throw new Error('silencio');
+  const umbral = pico * .06, pad = Math.round(sr * .2);
+  let a = 0, b = d.length - 1;
+  while (a < b && Math.abs(d[a]) < umbral) a++;
+  while (b > a && Math.abs(d[b]) < umbral) b--;
+  d = d.subarray(Math.max(0, a - pad), Math.min(d.length, b + pad));
+  const g = .9 / pico, n = d.length, out = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  w(36, 'data'); out.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const v = Math.max(-1, Math.min(1, d[i] * g)); out.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+  return new Blob([out], {type: 'audio/wav'});
+}
+function sinMic(negado) {
+  $('msgMic').innerHTML = negado
+    ? '<span class="error">No dio permiso para el micrófono.</span> Permítelo en los ajustes del navegador y vuelve a tocar el botón.'
+    : '<span class="error">Este navegador no deja grabar.</span> Ábrelo en Safari o Chrome (toca ··· y «Abrir en el navegador»), o mándale una nota de voz por WhatsApp diciendo el km.';
+}
+$('mic').addEventListener('click', () => $('mic').classList.contains('on') ? detener() : empezar());
+$('escuchar').addEventListener('click', () => {
+  const a = $('audio');
+  if (a.paused) { a.currentTime = 0; a.play().catch(() => {}); $('escuchar').textContent = '■ Detener'; }
+  else { a.pause(); $('escuchar').textContent = '▶︎ Escuchar'; }
+});
+$('audio').addEventListener('ended', () => { $('escuchar').textContent = '▶︎ Escuchar'; });
+$('otra').addEventListener('click', empezar);
+
+// Envío
+function faltan() {
+  const f = [];
+  if (!$('nombre').value.trim()) f.push('tu nombre');
+  if (st.km === null) f.push('el kilómetro');
+  if (!st.blob) f.push('grabar el audio');
+  return f;
+}
+function listoParaMandar() {
+  const f = faltan();
+  $('mandar').disabled = f.length > 0;
+  $('msgEnvio').textContent = f.length ? 'Falta: ' + f.join(', ') + '.' : '';
+}
+function archivo() {
+  const nom = $('nombre').value.trim().replace(/[\\/:*?"<>|]+/g, '').slice(0, 30) || 'Amigo';
+  const km = st.km === 0 ? 'salida' : 'km ' + String(st.km).padStart(2, '0');
+  return new File([st.blob], `Porra ${km} - ${nom}.${st.ext}`, {type: st.blob.type || 'audio/wav'});
+}
+$('mandar').addEventListener('click', async () => {
+  const f = archivo();
+  if (navigator.canShare && navigator.canShare({files: [f]})) {
+    try { await navigator.share({files: [f]}); hecho(); }
+    catch (e) { if (e.name !== 'AbortError') descargar(f); }
+  } else descargar(f);
+});
+function descargar(f) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  $('msgEnvio').textContent = 'Se descargó «' + f.name + '». Mándaselo a Missael por WhatsApp como archivo (clip › Documento).';
+  hecho();
+}
+function hecho() { $('listo').hidden = false; }
+$('nuevo').addEventListener('click', () => {
+  st.blob = null; st.km = null;
+  [...kms.children].forEach(b => b.setAttribute('aria-pressed', 'false'));
+  $('elegido').hidden = true; $('revisar').hidden = true; $('listo').hidden = true;
+  $('reloj').textContent = '0:00'; $('prog').style.width = '0'; $('msgMic').textContent = '';
+  listoParaMandar(); $('t2').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+listoParaMandar();
+}
+</script>
+</body>
+</html>

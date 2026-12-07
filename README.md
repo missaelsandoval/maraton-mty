@@ -17,6 +17,7 @@ Sin build, sin dependencias: son archivos estáticos. Se sirven tal cual.
 | `plan.js` | **El plan en datos.** Lo único que se toca si cambia el plan |
 | `sw.js` | Service worker: red primero, cache como respaldo → funciona sin señal |
 | `manifest.webmanifest` | Nombre, íconos, `display: standalone` |
+| `porras.html` | Página aparte para amigos: graban una porra, eligen el km y la mandan por WhatsApp como .wav (`Porra km 33 - Ana.wav`). No guarda nada; Missael la importa en la app nativa (Reloj › Importar audio). Fuera del cache del service worker |
 | `icons/` | Generados con Pillow desde el scratchpad |
 
 ## Dónde viven los datos
