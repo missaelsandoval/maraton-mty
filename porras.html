@@ -45,6 +45,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--magenta);outlin
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--ink2)}
 .leyenda i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:6px;vertical-align:1px}
 .leyenda b{display:inline-block;width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--oro) 30%,var(--bg));margin-right:6px;vertical-align:-1px}
+.km.ocupado{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.km.ocupado::after{display:none}
+.leyenda s{display:inline-block;margin-right:6px;font-weight:600;opacity:.5}
 .elegido{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--magenta) 10%,transparent);font-size:16px}
 .grab{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 4px}
 .mic{position:relative;width:132px;height:132px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;
@@ -98,9 +101,9 @@ footer{margin-top:22px;color:var(--ink2);font-size:14px;text-align:center}
 
   <section class="paso" aria-labelledby="t2">
     <h2 id="t2"><span class="n">2</span>¿En qué kilómetro?</h2>
-    <p class="ayuda">Le suena justo al pasar ese km. Pueden caer varios en el mismo.</p>
+    <p class="ayuda">Le suena justo al pasar ese km. Los tachados ya tienen porra de alguien más: elige otro.</p>
     <div class="kms" id="kms" role="group" aria-label="Kilómetro"></div>
-    <div class="leyenda"><span><i></i>Los más duros (30 al 38)</span><span><b></b>Salida, medio maratón y meta</span></div>
+    <div class="leyenda"><span><i></i>Los más duros (30 al 38)</span><span><b></b>Salida, medio maratón y meta</span><span id="leyOcupado" hidden><s>7</s>Ya tiene porra</span></div>
     <p class="elegido" id="elegido" hidden></p>
   </section>
 
@@ -171,6 +174,18 @@ for (let k = 0; k <= 42; k++) {
   b.addEventListener('click', () => elegir(k));
   kms.appendChild(b);
 }
+// Km que ya tienen porra: los marca Missael en porras-ocupados.json al importarlas.
+// Si no carga, todo queda abierto (en la app suenan todas las del mismo km, una tras otra).
+fetch('porras-ocupados.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+  const oc = new Set((d && d.ocupados) || []);
+  [...kms.children].forEach((b, k) => {
+    if (!oc.has(k)) return;
+    b.disabled = true; b.classList.add('ocupado');
+    b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ya tiene porra');
+    if (st.km === k) { st.km = null; b.setAttribute('aria-pressed', 'false'); $('elegido').hidden = true; listoParaMandar(); }
+  });
+  $('leyOcupado').hidden = oc.size === 0;
+}).catch(() => {});
 function elegir(k) {
   st.km = k;
   [...kms.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));

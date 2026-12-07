@@ -18,6 +18,7 @@ Sin build, sin dependencias: son archivos estáticos. Se sirven tal cual.
 | `sw.js` | Service worker: red primero, cache como respaldo → funciona sin señal |
 | `manifest.webmanifest` | Nombre, íconos, `display: standalone` |
 | `porras.html` | Página aparte para amigos: graban una porra, eligen el km y la mandan por WhatsApp como .wav (`Porra km 33 - Ana.wav`). No guarda nada; Missael la importa en la app nativa (Reloj › Importar audio). Fuera del cache del service worker |
+| `porras-ocupados.json` | Km que ya tienen porra (`{"ocupados": [33, 21]}`): la página los tacha y no deja elegirlos. Solo números de km, nunca nombres (repo público). Se edita a mano al importar cada porra |
 | `icons/` | Generados con Pillow desde el scratchpad |
 
 ## Dónde viven los datos
