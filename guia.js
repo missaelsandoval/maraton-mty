@@ -174,7 +174,7 @@ const GUIA = [
     cuando: s => /simulacro/i.test(s.desc || ''),
     que: `Es el ensayo general: todo igual que el día del maratón, salvo la distancia. Sirve para descubrir los problemas ahora, cuando todavía se pueden arreglar.`,
     pasos: [
-      'Misma hora de salida que la carrera (6:45 AM) y mismo desayuno, 2–3 horas antes.',
+      'Misma hora de salida que la carrera (6:30 AM) y mismo desayuno, 2–3 horas antes.',
       'Misma ropa, mismos calcetines, mismos tenis, misma gorra, mismo cinturón de geles. Si algo roza, es mejor saberlo hoy.',
       '5:1 desde el kilómetro 1 y geles en el minuto marcado, no cuando te acuerdes.',
       'Los últimos kilómetros a ritmo maratón, con el cansancio ya encima.',

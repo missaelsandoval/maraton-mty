@@ -5,7 +5,7 @@ const PLAN = {
  "race": {
   "name": "Maratón Powerade Monterrey",
   "date": "2026-12-13",
-  "time": "6:45 AM",
+  "time": "6:30 AM",
   "location": "Parque Fundidora",
   "distanceKm": 42.195,
   "objetivo": "6 h 05",
@@ -1453,7 +1453,7 @@ const PLAN = {
      "dow": "domingo",
      "type": "carrera",
      "km": 42.195,
-     "desc": "MARATÓN — 6:45 AM · 5:1 desde el kilómetro 1",
+     "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
      "pace": "prom 8:47–9:15/km · 4.0–4.2 mph"
     }
    ]
