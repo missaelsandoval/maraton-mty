@@ -203,10 +203,6 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-08": {
-  "desc": "5 km fácil · la carga de carbohidratos empieza el jueves",
-  "texto": "¡Objetivo cumplido! 5 kilómetros fáciles. Así se construye la base."
- },
  "logro_s2026-12-09": {
   "desc": "4 km con 4 × 400 m a ritmo maratón — solo para despertar las piernas",
   "texto": "¡Objetivo cumplido! Piernas despiertas y listas para el domingo."
@@ -216,12 +212,8 @@
   "texto": "¡Objetivo cumplido! 3 kilómetros fáciles. Así se construye la base."
  },
  "logro_s2026-12-13": {
-  "desc": "MARATÓN — 6:45 AM · 5:1 desde el kilómetro 1",
+  "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
   "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-08": {
-  "desc": "5 km fácil · la carga de carbohidratos empieza el jueves",
-  "texto": "Objetivo de hoy: 5 kilómetros fáciles, entre diez quince y once en punto. Que se sienta suave: si puedes platicar, vas bien."
  },
  "obj_s2026-12-09": {
   "desc": "4 km con 4 × 400 m a ritmo maratón — solo para despertar las piernas",
@@ -232,7 +224,7 @@
   "texto": "Objetivo de hoy: 3 kilómetros muy suaves, entre once en punto y doce en punto. Solo soltar las piernas."
  },
  "obj_s2026-12-13": {
-  "desc": "MARATÓN — 6:45 AM · 5:1 desde el kilómetro 1",
+  "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
   "texto": "Objetivo de hoy: terminar el Maratón de Monterrey. Cuarenta y dos kilómetros, cinco y uno desde el kilómetro uno, con promedio entre ocho cuarenta y siete y nueve quince. Corre con la cabeza los primeros treinta."
  },
  "paso_bici": {
