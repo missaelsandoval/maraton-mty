@@ -203,10 +203,6 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-09": {
-  "desc": "4 km con 4 × 400 m a ritmo maratón — solo para despertar las piernas",
-  "texto": "¡Objetivo cumplido! Piernas despiertas y listas para el domingo."
- },
  "logro_s2026-12-10": {
   "desc": "3 km muy suave · recoger kit si abre este día",
   "texto": "¡Objetivo cumplido! 3 kilómetros fáciles. Así se construye la base."
@@ -214,10 +210,6 @@
  "logro_s2026-12-13": {
   "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
   "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-09": {
-  "desc": "4 km con 4 × 400 m a ritmo maratón — solo para despertar las piernas",
-  "texto": "Objetivo de hoy: 4 kilómetros con cuatro repeticiones de cuatrocientos metros a ritmo maratón, entre ocho cuarenta y cinco y nueve en punto. Solo para despertar las piernas."
  },
  "obj_s2026-12-10": {
   "desc": "3 km muy suave · recoger kit si abre este día",
