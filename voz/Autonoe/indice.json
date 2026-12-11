@@ -203,17 +203,9 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-10": {
-  "desc": "3 km muy suave · recoger kit si abre este día",
-  "texto": "¡Objetivo cumplido! 3 kilómetros fáciles. Así se construye la base."
- },
  "logro_s2026-12-13": {
   "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
   "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-10": {
-  "desc": "3 km muy suave · recoger kit si abre este día",
-  "texto": "Objetivo de hoy: 3 kilómetros muy suaves, entre once en punto y doce en punto. Solo soltar las piernas."
  },
  "obj_s2026-12-13": {
   "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
