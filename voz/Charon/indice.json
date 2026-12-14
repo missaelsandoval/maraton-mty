@@ -203,14 +203,6 @@
  "logro_rapido": {
   "texto": "Eso sí, más rápido de lo que tocaba. La próxima, guárdalo."
  },
- "logro_s2026-12-13": {
-  "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
-  "texto": "¡Lo lograste! Cuarenta y dos kilómetros. Monterrey es tuyo."
- },
- "obj_s2026-12-13": {
-  "desc": "MARATÓN — 6:30 AM · 5:1 desde el kilómetro 1",
-  "texto": "Objetivo de hoy: terminar el Maratón de Monterrey. Cuarenta y dos kilómetros, cinco y uno desde el kilómetro uno, con promedio entre ocho cuarenta y siete y nueve quince. Corre con la cabeza los primeros treinta."
- },
  "paso_bici": {
   "texto": "Bici suave."
  },
